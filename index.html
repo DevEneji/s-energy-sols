@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+    <title>Sentry Energy Solutions | Premium Gas Cooker & Stove Repair - Onitsha & Awka</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F5B041;
+            --gold-pale: #F9E79F;
+            --amber: #E8820C;
+            --navy: #0A1128;
+            --navy-mid: #0F172F;
+            --navy-deep: #080E24;
+            --navy-card: #111827;
+            --border: rgba(212,175,55,0.25);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--navy);
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        .display { font-family: 'Syne', sans-serif; }
+
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-pale) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .amber-text { color: var(--amber); }
+
+        .btn-gold {
+            background: linear-gradient(110deg, var(--gold) 0%, var(--gold-light) 60%, var(--amber) 100%);
+            color: #0A1128;
+            font-weight: 800;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.15);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .btn-gold:hover::after { opacity: 1; }
+        .btn-gold:active { transform: scale(0.97); }
+
+        .btn-outline {
+            border: 1.5px solid var(--gold);
+            color: #fff;
+            background: transparent;
+            transition: all 0.25s ease;
+        }
+        .btn-outline:hover { background: rgba(212,175,55,0.1); border-color: var(--gold-light); }
+
+        @keyframes pulse-ring {
+            0%   { box-shadow: 0 0 0 0 rgba(212,175,55,0.5); }
+            70%  { box-shadow: 0 0 0 12px rgba(212,175,55,0); }
+            100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+        }
+        .pulse { animation: pulse-ring 2s ease-out infinite; }
+
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        @keyframes float-a {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(30px,-40px) scale(1.08); }
+        }
+        @keyframes float-b {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(-25px,35px) scale(1.05); }
+        }
+        .orb-a { animation: float-a 9s ease-in-out infinite; }
+        .orb-b { animation: float-b 11s ease-in-out infinite; }
+
+        #typewriter-target { min-height: 1.4em; }
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--gold-light);
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 0.75s step-end infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+        .word-reveal span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .word-reveal.visible span { opacity: 1; transform: translateY(0); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .service-card {
+            background: var(--navy-card);
+            border: 1px solid rgba(30,42,74,0.9);
+            border-radius: 1.25rem;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1.5px solid transparent;
+            background: linear-gradient(135deg, rgba(212,175,55,0.5), rgba(232,130,12,0.3)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px -12px rgba(212,175,55,0.2);
+        }
+        .icon-wrap {
+            background: rgba(212,175,55,0.08);
+            border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover .icon-wrap {
+            background: rgba(212,175,55,0.18);
+            box-shadow: 0 0 18px 4px rgba(212,175,55,0.15);
+        }
+
+        @keyframes icon-pulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+            50%      { box-shadow: 0 0 0 8px rgba(212,175,55,0); }
+        }
+        .service-card:hover .icon-wrap { animation: icon-pulse 1.5s ease-out infinite; }
+
+        .dot-texture {
+            background-image: radial-gradient(rgba(212,175,55,0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .diag-texture {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(212,175,55,0.03) 0px,
+                rgba(212,175,55,0.03) 1px,
+                transparent 1px,
+                transparent 8px
+            );
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-light), var(--amber));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 1.5rem;
+            animation: marquee 28s linear infinite;
+            width: max-content;
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .testimonial-track:hover { animation-play-state: paused; }
+
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+        }
+
+        .form-input {
+            background: rgba(15,23,47,0.9);
+            border: 1px solid #2A3A5A;
+            color: white;
+            font-size: 16px;
+            border-radius: 0.75rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+            padding: 0.75rem 1rem;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+        }
+        .form-input::placeholder { color: #6B7280; }
+
+        @keyframes phone-ring {
+            0%,100% { transform: rotate(0deg); }
+            10%     { transform: rotate(-12deg); }
+            20%     { transform: rotate(12deg); }
+            30%     { transform: rotate(-8deg); }
+            40%     { transform: rotate(8deg); }
+            50%     { transform: rotate(0deg); }
+        }
+        a:hover .phone-icon { animation: phone-ring 0.7s ease; }
+
+        .badge {
+            border: 1.5px solid var(--gold);
+            background: rgba(10,17,40,0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 1rem;
+        }
+
+        .logo-img {
+            width: 52px; height: 52px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .site-header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(10,17,40,0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spin { animation: spin 0.8s linear infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-h1 { font-size: 2rem; line-height: 1.2; }
+            .stat-num { font-size: 2rem; }
+        }
+
+        /* ── WORKPLACE GALLERY ── */
+        .gallery-img-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid rgba(212,175,55,0.15);
+            background: #0A1128;
+            aspect-ratio: 4/3;
+        }
+        .gallery-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+            display: block;
+        }
+        .gallery-img-wrap:hover img { transform: scale(1.06); }
+        .gallery-img-wrap .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,17,40,0.75) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+        }
+        .gallery-img-wrap:hover .img-overlay { opacity: 1; }
+        .gallery-img-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1.5px solid transparent;
+            background: linear-gradient(135deg, rgba(212,175,55,0.5), rgba(232,130,12,0.3)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .gallery-img-wrap:hover::after { opacity: 1; }
+
+        /* Placeholder shimmer for missing images */
+        .img-placeholder {
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0F1B3D 0%, #111827 50%, #0F1B3D 100%);
+            background-size: 200% 200%;
+            animation: shimmer 2.5s ease infinite;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header class="site-header">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10 py-3 flex justify-between items-center gap-3">
+        <div class="flex items-center gap-3">
+            <img src="public/images/E-logo.png" alt="Sentry Energy Solutions" class="logo-img">
+            <div>
+                <p class="display text-lg sm:text-xl md:text-2xl font-extrabold gold-text leading-none">Sentry Energy Solutions</p>
+                <p class="text-[9px] sm:text-[11px] text-gray-400 mt-0.5 tracking-wide">Premier Home Appliance Services</p>
+            </div>
+        </div>
+        <a href="tel:+2349045730962"
+           class="hidden sm:flex btn-gold items-center gap-2 py-2.5 px-5 rounded-full text-sm font-bold shadow-lg pulse">
+            <i data-lucide="phone-call" class="phone-icon w-4 h-4"></i> Call Now
+        </a>
+    </div>
+    <div class="sm:hidden bg-[#0F172F] border-t border-[rgba(212,175,55,0.2)] py-1.5 text-center text-[11px] font-semibold text-[#F5B041] tracking-wide">
+        <i data-lucide="map-pin" class="inline w-3 h-3 mr-1"></i> Serving Onitsha &amp; Awka — Same Day Service
+    </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="relative overflow-hidden py-16 sm:py-24 md:py-32 min-h-[85vh] flex items-center dot-texture">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="orb-a absolute top-8 right-8 sm:right-24 w-64 h-64 sm:w-[420px] sm:h-[420px] rounded-full"
+         style="background:radial-gradient(circle, rgba(212,175,55,0.09) 0%, transparent 70%); pointer-events:none;"></div>
+    <div class="orb-b absolute -bottom-16 -left-16 w-64 h-64 sm:w-[360px] sm:h-[360px] rounded-full"
+         style="background:radial-gradient(circle, rgba(232,130,12,0.07) 0%, transparent 70%); pointer-events:none;"></div>
+
+    <div class="container mx-auto px-4 sm:px-6 md:px-10 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+
+            <div class="reveal inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full"
+                 style="border:1px solid rgba(212,175,55,0.35); background:rgba(212,175,55,0.06);">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F5B041] animate-pulse"></span>
+                <span class="text-[#F5B041] text-xs sm:text-sm font-semibold tracking-widest uppercase">Onitsha &amp; Awka</span>
+            </div>
+
+            <h1 class="display hero-h1 text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-4 word-reveal" id="hero-headline">
+                <span class="text-white">GAS COOKER</span><span class="text-white"> &amp;</span><br>
+                <span class="gold-text">STOVE REPAIR</span><br>
+                <span class="text-white text-2xl sm:text-3xl md:text-4xl">SPECIALIST</span>
+            </h1>
+
+            <p class="text-lg sm:text-2xl font-semibold text-gray-200 mt-4 mb-8" id="typewriter-target">
+                <span id="tw-text"></span><span class="cursor"></span>
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row justify-center gap-3 sm:gap-5 px-4 sm:px-0">
+                <a href="tel:+2349045730962"
+                   class="btn-gold inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-xl text-base sm:text-lg shadow-2xl pulse">
+                    <i data-lucide="phone" class="phone-icon w-5 h-5"></i> Emergency Repair Call
+                </a>
+                <a href="#services"
+                   class="btn-outline inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-xl text-base sm:text-lg font-semibold">
+                    <i data-lucide="wrench" class="w-5 h-5 text-[#F5B041]"></i> View Services
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ TRUST BADGES ══════════════════════ -->
+<section class="py-8 sm:py-10 bg-[#0D1433] diag-texture">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-10">
+            <div class="badge reveal px-5 py-3 flex items-center gap-3">
+                <i data-lucide="award" class="w-7 h-7 text-[#D4AF37] flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-[#F5B041] text-sm">100% SATISFACTION</p>
+                    <p class="text-[11px] text-gray-400">Guaranteed &amp; Certified</p>
+                </div>
+            </div>
+            <div class="badge reveal px-5 py-3 flex items-center gap-3" style="transition-delay:0.1s">
+                <i data-lucide="zap" class="w-7 h-7 text-[#D4AF37] flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-[#F5B041] text-sm">EXPERT REPAIRS</p>
+                    <p class="text-[11px] text-gray-400">All Brands Covered</p>
+                </div>
+            </div>
+            <div class="badge reveal px-5 py-3 flex items-center gap-3" style="transition-delay:0.2s">
+                <i data-lucide="clock" class="w-7 h-7 text-[#D4AF37] flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-[#F5B041] text-sm">SAME DAY SERVICE</p>
+                    <p class="text-[11px] text-gray-400">Rapid Response</p>
+                </div>
+            </div>
+            <div class="badge reveal px-5 py-3 flex items-center gap-3" style="transition-delay:0.3s">
+                <i data-lucide="shield-check" class="w-7 h-7 text-[#D4AF37] flex-shrink-0"></i>
+                <div>
+                    <p class="font-bold text-[#F5B041] text-sm">SAFETY FIRST</p>
+                    <p class="text-[11px] text-gray-400">Gas Leak Certified</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ STATS COUNTER ══════════════════════ -->
+<section class="py-12 sm:py-16 bg-[#0A1128]">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="reveal">
+                <p class="stat-num" data-target="100">0</p>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">Repairs Done</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.1s">
+                <p class="stat-num" data-target="8">0</p>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">Years Experience</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.2s">
+                <p class="stat-num" data-target="98">0</p>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">% Satisfaction Rate</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.3s">
+                <p class="stat-num" data-target="2">0</p>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1 font-medium">Cities Covered</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="gold-divider mx-auto w-10/12"></div>
+
+<!-- ══════════════════════ SERVICES ══════════════════════ -->
+<section id="services" class="py-12 sm:py-20 bg-[#0A1128] dot-texture">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16 reveal">
+            <span class="text-[#E8820C] font-semibold tracking-widest uppercase text-xs sm:text-sm">What We Fix</span>
+            <h2 class="display text-3xl sm:text-4xl font-extrabold mt-3 gold-text">Our Expert Services</h2>
+            <div class="w-16 h-0.5 mx-auto mt-4 rounded-full" style="background:linear-gradient(90deg,#D4AF37,#E8820C)"></div>
+            <p class="text-gray-400 mt-4 text-sm sm:text-base">Precision repairs, safety checks, and full maintenance — for your peace of mind.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+            <div class="service-card p-5 sm:p-6 reveal">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="flame-kindling" class="w-7 h-7 text-[#F5B041]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Gas Stove Repair</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">Complete diagnosis &amp; restoration for all gas stove brands — from budget to premium.</p>
+            </div>
+
+            <div class="service-card p-5 sm:p-6 reveal" style="transition-delay:0.08s">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="sparkles" class="w-7 h-7 text-[#F5B041]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Burner &amp; Ignition Fix</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">Faulty spark igniters? We restore instant, reliable ignition every time.</p>
+            </div>
+
+            <div class="service-card p-5 sm:p-6 reveal" style="transition-delay:0.16s">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="alert-triangle" class="w-7 h-7 text-[#E8820C]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Gas Leak Detection</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">Professional safety checks, pressure testing &amp; certified leak detection.</p>
+            </div>
+
+            <div class="service-card p-5 sm:p-6 reveal" style="transition-delay:0.08s">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="wind" class="w-7 h-7 text-[#F5B041]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Low Flame &amp; Blockage</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">Clear clogged jets &amp; burner ports — full pressure and heat restored.</p>
+            </div>
+
+            <div class="service-card p-5 sm:p-6 reveal" style="transition-delay:0.16s">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="microwave" class="w-7 h-7 text-[#F5B041]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Hob &amp; Cooker Repair</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">All brands serviced using genuine spare parts for lasting repairs.</p>
+            </div>
+
+            <div class="service-card p-5 sm:p-6 reveal" style="transition-delay:0.24s">
+                <div class="icon-wrap w-13 h-13 sm:w-14 sm:h-14 p-3 mb-4">
+                    <i data-lucide="settings" class="w-7 h-7 text-[#F5B041]"></i>
+                </div>
+                <h3 class="display text-lg sm:text-xl font-bold text-white">Complete Maintenance</h3>
+                <p class="text-gray-400 mt-2 text-xs sm:text-sm leading-relaxed">Annual safety checks &amp; performance tune-ups to extend appliance life.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="gold-divider mx-auto w-10/12 my-2"></div>
+
+<!-- ══════════════════════ TESTIMONIALS STRIP ══════════════════════ -->
+<section class="py-10 sm:py-14 bg-[#0D1433] diag-texture overflow-hidden">
+    <div class="container mx-auto px-4 sm:px-6 mb-7 text-center reveal">
+        <span class="text-[#E8820C] font-semibold tracking-widest uppercase text-xs sm:text-sm">Customer Stories</span>
+        <h2 class="display text-2xl sm:text-3xl font-extrabold mt-2 text-white">What Our Customers Say</h2>
+    </div>
+    <div class="relative overflow-hidden" style="mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);">
+        <div class="testimonial-track">
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"My stove was completely dead — they fixed it same day. Very professional!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Ngozi A., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"There was a gas smell in the kitchen. They came within 2 hours and fixed it. Lifesavers!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Emmanuel O., Awka</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Honest pricing, no surprises. Repaired my 4-burner hob for a very fair cost."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Chidinma I., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"The ignition on my standing cooker kept failing for months. One visit and it's perfect now."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Ifeanyi M., Awka</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Called at 8 AM, technician arrived by 10. Fantastic response time!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Adaeze N., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Used genuine parts, gave a warranty. I trust no one else with my appliances now."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Obinna C., Awka</p>
+            </div>
+            <!-- Duplicate for loop -->
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"My stove was completely dead — they fixed it same day. Very professional!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Ngozi A., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"There was a gas smell in the kitchen. They came within 2 hours and fixed it. Lifesavers!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Emmanuel O., Awka</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Honest pricing, no surprises. Repaired my 4-burner hob for a very fair cost."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Chidinma I., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"The ignition on my standing cooker kept failing for months. One visit and it's perfect now."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Ifeanyi M., Awka</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Called at 8 AM, technician arrived by 10. Fantastic response time!"</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Adaeze N., Onitsha</p>
+            </div>
+            <div class="flex-shrink-0 w-72 sm:w-80 badge p-5 rounded-2xl">
+                <div class="flex gap-1 mb-2 text-[#F5B041]">★★★★★</div>
+                <p class="text-sm text-gray-300 leading-relaxed">"Used genuine parts, gave a warranty. I trust no one else with my appliances now."</p>
+                <p class="text-[#F5B041] font-semibold text-xs mt-3">— Obinna C., Awka</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="gold-divider mx-auto w-10/12 my-2"></div>
+
+<!-- ══════════════════════ WORKPLACE GALLERY ══════════════════════ -->
+<section id="gallery" class="py-12 sm:py-20 bg-[#0A1128] dot-texture">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14 reveal">
+            <span class="text-[#E8820C] font-semibold tracking-widest uppercase text-xs sm:text-sm">See Us In Action</span>
+            <h2 class="display text-3xl sm:text-4xl font-extrabold mt-3 gold-text">Our Workshop &amp; Work</h2>
+            <div class="w-16 h-0.5 mx-auto mt-4 rounded-full" style="background:linear-gradient(90deg,#D4AF37,#E8820C)"></div>
+            <p class="text-gray-400 mt-4 text-sm sm:text-base">Real technicians. Real repairs. Real results — in Onitsha &amp; Awka.</p>
+        </div>
+
+        <!-- Bento-style grid: 1 large + 2 tall on left, 3 smaller on right -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 reveal">
+
+            <!-- Slot 1 — large feature, spans 2 cols on mobile row 1 -->
+            <div class="gallery-img-wrap col-span-2 lg:col-span-1 lg:row-span-2" style="aspect-ratio:unset; min-height:260px;">
+                <img src="public/images/workshop-main.jpg"
+                     alt="Sentry Energy Solutions workshop"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="wrench" style="width:36px;height:36px;color:#D4AF37;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">Workshop</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">
+                        <i data-lucide="map-pin" style="width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;"></i>Our Workshop, Onitsha
+                    </span>
+                </div>
+            </div>
+
+            <!-- Slot 2 -->
+            <div class="gallery-img-wrap">
+                <img src="public/images/repair-1.jpg"
+                     alt="Technician repairing a gas stove burner"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="flame-kindling" style="width:28px;height:28px;color:#D4AF37;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">Burner Repair</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">Burner Diagnosis</span>
+                </div>
+            </div>
+
+            <!-- Slot 3 -->
+            <div class="gallery-img-wrap">
+                <img src="public/images/repair-2.jpg"
+                     alt="Gas leak safety check in progress"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="shield-alert" style="width:28px;height:28px;color:#E8820C;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">Safety Check</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">Gas Safety Check</span>
+                </div>
+            </div>
+
+            <!-- Slot 4 -->
+            <div class="gallery-img-wrap">
+                <img src="public/images/repair-3.jpg"
+                     alt="Completed hob repair — restored cooker"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="sparkles" style="width:28px;height:28px;color:#D4AF37;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">Completed Repair</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">Hob Restored</span>
+                </div>
+            </div>
+
+            <!-- Slot 5 -->
+            <div class="gallery-img-wrap">
+                <img src="public/images/repair-4.jpg"
+                     alt="Technician on-site at customer home in Awka"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="home" style="width:28px;height:28px;color:#D4AF37;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">On-Site, Awka</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">On-Site Service, Awka</span>
+                </div>
+            </div>
+
+            <!-- Slot 6 — wide bottom on desktop -->
+            <div class="gallery-img-wrap col-span-2 lg:col-span-1">
+                <img src="public/images/team.jpg"
+                     alt="Sentry Energy Solutions team"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="img-placeholder" style="display:none;">
+                    <i data-lucide="users" style="width:28px;height:28px;color:#D4AF37;"></i>
+                    <span style="color:#4B5563;font-size:12px;font-family:Inter,sans-serif;">Our Team</span>
+                </div>
+                <div class="img-overlay">
+                    <span style="color:#F5B041;font-size:12px;font-weight:600;font-family:Inter,sans-serif;">The Sentry Team</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Image path guide — visible only in dev, remove in production -->
+        <p class="text-center text-xs mt-6" style="color:#374151;">
+            Replace images in <code style="color:#D4AF37;">public/images/</code>:
+            <code style="color:#6B7280;">workshop-main.jpg · repair-1.jpg · repair-2.jpg · repair-3.jpg · repair-4.jpg · team.jpg</code>
+        </p>
+
+    </div>
+</section>
+
+<div class="gold-divider mx-auto w-10/12 my-2"></div>
+
+<!-- ══════════════════════ FORM ══════════════════════ -->
+<section class="py-12 sm:py-20 bg-[#0A1128] dot-texture">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8 sm:mb-12 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4"
+                     style="border:1px solid rgba(212,175,55,0.35); background:rgba(212,175,55,0.06);">
+                    <i data-lucide="calendar-clock" class="w-4 h-4 text-[#F5B041]"></i>
+                    <span class="text-[#F5B041] font-semibold text-xs tracking-widest uppercase">Priority Request</span>
+                </div>
+                <h2 class="display text-3xl sm:text-4xl font-extrabold gold-text">Request Same-Day Service</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Fill in the form — our technician calls you back within 30 minutes.</p>
+            </div>
+
+            <div class="reveal rounded-2xl p-6 sm:p-8 shadow-2xl" style="background:#0F172F; border:1px solid rgba(212,175,55,0.2);">
+                <form id="serviceRequestForm" action="https://formspree.io/f/xgvorgkr" method="POST"
+                      class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <input type="hidden" name="_subject" value="NEW Same-Day Service Request - Sentry Energy Solutions">
+
+                    <div>
+                        <label class="block text-[#F5B041] text-xs font-semibold mb-1.5 uppercase tracking-wider">
+                            Full Name <span class="text-red-400">*</span>
+                        </label>
+                        <input type="text" id="fullName" name="fullName" required
+                               placeholder="e.g. Chukwudi Okonkwo" class="form-input">
+                    </div>
+                    <div>
+                        <label class="block text-[#F5B041] text-xs font-semibold mb-1.5 uppercase tracking-wider">
+                            Phone Number <span class="text-red-400">*</span>
+                        </label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required
+                               placeholder="+234 81 4712 4296" class="form-input">
+                    </div>
+                    <div>
+                        <label class="block text-[#F5B041] text-xs font-semibold mb-1.5 uppercase tracking-wider">
+                            Appliance Type <span class="text-red-400">*</span>
+                        </label>
+                        <select id="applianceType" name="applianceType" required class="form-input" style="background:#0F172F">
+                            <option value="" disabled selected>— Select appliance —</option>
+                            <option value="Gas Stove">Gas Stove</option>
+                            <option value="Built-in Hob">Built-in Hob</option>
+                            <option value="Standing Cooker">Standing Cooker</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[#F5B041] text-xs font-semibold mb-1.5 uppercase tracking-wider">
+                            Location <span class="text-red-400">*</span>
+                        </label>
+                        <select id="location" name="location" required class="form-input" style="background:#0F172F">
+                            <option value="" disabled selected>— Choose city —</option>
+                            <option value="Onitsha">Onitsha</option>
+                            <option value="Awka">Awka</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[#F5B041] text-xs font-semibold mb-1.5 uppercase tracking-wider">
+                            Issue Description
+                        </label>
+                        <textarea id="issueDesc" name="issueDescription" rows="3"
+                                  placeholder="e.g. Burner not igniting, gas smell, low flame..."
+                                  class="form-input resize-none"></textarea>
+                    </div>
+
+                    <div class="sm:col-span-2 flex flex-col items-center mt-1 gap-3">
+                        <button type="submit" id="submitBtn"
+                                class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-10 rounded-xl text-base sm:text-lg shadow-xl pulse">
+                            <i data-lucide="phone-call" class="phone-icon w-5 h-5"></i> Request Immediate Callback
+                        </button>
+
+                        <a href="https://wa.me/2347047124581?text=Hello%2C%20I%20need%20a%20gas%20stove%20repair%20service."
+                        target="_blank" rel="noopener"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3.5 px-10 rounded-xl text-base sm:text-lg font-semibold transition-all duration-200 hover:opacity-90 active:scale-95"
+                        style="background:#25D366; color:#fff; border:none;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.532 5.862L.057 23.486a.5.5 0 0 0 .609.61l5.701-1.493A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.727 9.727 0 0 1-4.953-1.354l-.355-.21-3.684.965.981-3.595-.23-.369A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+                            </svg>
+                            Chat on WhatsApp
+                        </a>
+
+                        <p class="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3 h-3"></i> We call you back in &lt;30 mins — same day guaranteed
+                        </p>
+                    </div>
+                </form>
+
+                <div id="formSuccessMsg" class="hidden mt-5 rounded-xl p-4 text-center text-sm font-semibold text-green-200"
+                     style="background:rgba(22,101,52,0.4); border:1px solid rgba(74,222,128,0.3);">
+                    ✅ Request received! A technician will call you shortly.
+                </div>
+                <div id="formErrorMsg" class="hidden mt-5 rounded-xl p-4 text-center text-sm font-semibold text-red-200"
+                     style="background:rgba(127,29,29,0.4); border:1px solid rgba(252,165,165,0.3);">
+                    ⚠️ Couldn't send — please try again or call us directly.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ SAFETY CTA ══════════════════════ -->
+<section class="py-12 sm:py-16 diag-texture" style="background:#0D1433;">
+    <div class="container mx-auto px-4 sm:px-6 text-center">
+        <div class="max-w-3xl mx-auto reveal">
+            <i data-lucide="shield-check" class="w-12 h-12 mx-auto text-[#D4AF37] mb-3"></i>
+            <h3 class="display text-2xl sm:text-3xl font-extrabold text-white">Stay safe in your kitchen!</h3>
+            <p class="text-[#F5B041] text-base sm:text-lg mt-2 font-medium">Expert gas stove repair in Onitsha &amp; Awka — call now</p>
+            <div class="mt-7 flex flex-col sm:flex-wrap sm:flex-row justify-center gap-3">
+                <a href="tel:+2349045730962"
+                   class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full shadow-md text-sm pulse">
+                    <i data-lucide="phone-forwarded" class="phone-icon w-4 h-4"></i> +234 90 4573 0962
+                </a>
+                <a href="tel:+2348147124296"
+                   class="btn-outline inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm">
+                    <i data-lucide="phone-call" class="phone-icon w-4 h-4"></i> +234 81 4712 4296
+                </a>
+                <a href="tel:+2347047124581"
+                   class="btn-outline inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm">
+                    <i data-lucide="phone-call" class="phone-icon w-4 h-4"></i> +234 70 4712 4581
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer style="background:#080E24; border-top:1px solid rgba(212,175,55,0.2);" class="pt-10 pb-6">
+    <div class="container mx-auto px-4 sm:px-6 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <i data-lucide="utensils-crossed" class="w-5 h-5 text-[#F5B041]"></i>
+                    <span class="display font-bold text-white text-base">Kitchen Safety Tip</span>
+                </div>
+                <div class="p-4 rounded-xl" style="background:#0A1128; border-left:4px solid #D4AF37;">
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Never leave cooking unattended. Ensure proper ventilation and check gas hoses for cracks regularly.
+                        <span class="text-[#F5B041] font-semibold"> Stay safe, stay protected!</span>
+                    </p>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 flex items-center gap-2">
+                    <i data-lucide="award" class="w-3 h-3 text-[#D4AF37]"></i> Certified technicians · 8+ years
+                </p>
+            </div>
+            <div>
+                <h4 class="display font-bold text-white text-lg flex items-center gap-2 mb-4">
+                    <i data-lucide="contact" class="w-5 h-5 text-[#F5B041]"></i> Get In Touch
+                </h4>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3 p-3 rounded-xl" style="background:#0A1128; border:1px solid rgba(212,175,55,0.15);">
+                        <span class="text-[#F5B041] font-semibold text-xs w-16 flex-shrink-0 mt-0.5">Phone:</span>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="tel:+2348147124296" class="text-white hover:text-[#F5B041] transition-colors">+234 90 4573 0962</a>
+                            <span class="text-gray-600">|</span>
+                            <a href="tel:+2347047124581" class="text-white hover:text-[#F5B041] transition-colors">+234 70 4712 4581</a>
+                            <span class="text-gray-600">|</span>
+                            <a href="tel:+2347047124581" class="text-white hover:text-[#F5B041] transition-colors">+234 81 4712 4296</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background:#0A1128; border:1px solid rgba(212,175,55,0.15);">
+                        <span class="text-[#F5B041] font-semibold text-xs w-16 flex-shrink-0">Website:</span>
+                        <a href="https://www.senergysolutions.io" target="_blank" class="text-white hover:text-[#F5B041] transition-colors text-xs break-all">www.senergysolutions.io</a>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background:#0A1128; border:1px solid rgba(170, 212, 55, 0.15);">
+                        <span class="text-[#F5B041] font-semibold text-xs w-16 flex-shrink-0">Email:</span>
+                        <a href="mailto:info@senergysolutions.io" class="text-white hover:text-[#F5B041] transition-colors text-xs break-all">info@senergysolutions.io</a>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 rounded-xl" style="background:#0A1128; border:1px solid rgba(212,175,55,0.15);">
+                        <span class="text-[#F5B041] font-semibold text-xs w-16 flex-shrink-0 mt-0.5">Address:</span>
+                        <div class="text-xs text-white leading-relaxed">
+                            <p>📍 <strong>Onitsha:</strong> Zecon gas plant, 3-3, Onitsha, Anambra State</p>
+                            <p class="mt-1">📍 <strong>Awka:</strong> No. 456 Zik Avenue, Opposite Beer depot, Amenyi, Awka, Anambra State</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 pt-6 text-center text-xs text-gray-500" style="border-top:1px solid rgba(212,175,55,0.12);">
+            <p>© 2026 Sentry Energy Solutions — Premier Home Appliance Services</p>
+            <p class="mt-1 text-[10px] text-gray-600">Gas cooker &amp; stove specialists · Onitsha &amp; Awka</p>
+        </div>
+    </div>
+</footer>
+
+</main>
+<script src="public/js/main.js"></script>
+</body>
+</html>

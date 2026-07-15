@@ -1,0 +1,17 @@
+{
+  "name": "s-energy-sols",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev":   "tailwindcss -i ./src/css/input.css -o ./public/css/style.css --watch",
+    "build": "tailwindcss -i ./src/css/input.css -o ./public/css/style.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

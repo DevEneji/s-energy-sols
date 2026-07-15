@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts import ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+/* ── CSS custom properties (referenced in JS canvas/inline styles) ── */
+:root {
+  --gold:       #D4AF37;
+  --gold-light: #F5B041;
+  --gold-pale:  #F9E79F;
+  --amber:      #E8820C;
+  --navy:       #0A1128;
+  --border:     rgba(212,175,55,0.25);
+}
+
+/* ── Reusable component classes ── */
+@layer components {
+
+  .btn-gold {
+    @apply font-extrabold transition-all duration-200 relative overflow-hidden;
+    background: linear-gradient(110deg, #D4AF37 0%, #F5B041 60%, #E8820C 100%);
+    color: #0A1128;
+  }
+  .btn-gold::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-200;
+    background: rgba(255,255,255,0.15);
+  }
+  .btn-gold:hover::after { @apply opacity-100; }
+  .btn-gold:active       { @apply scale-[0.97]; }
+
+  .btn-outline {
+    @apply border border-[#D4AF37] text-white bg-transparent transition-all duration-200 font-semibold;
+    border-width: 1.5px;
+  }
+  .btn-outline:hover {
+    @apply bg-[rgba(212,175,55,0.1)] border-[#F5B041];
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl text-white transition-all duration-200;
+    background: rgba(15,23,47,0.9);
+    border: 1px solid #2A3A5A;
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+  .form-input:focus {
+    @apply outline-none;
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+  }
+  .form-input::placeholder { @apply text-gray-500; }
+
+  .badge {
+    @apply backdrop-blur-sm rounded-2xl;
+    border: 1.5px solid #D4AF37;
+    background: rgba(10,17,40,0.8);
+  }
+
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #D4AF37, #F5B041, #D4AF37, transparent);
+  }
+
+  .dot-texture {
+    background-image: radial-gradient(rgba(212,175,55,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .diag-texture {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 1px,
+      transparent 1px, transparent 8px
+    );
+  }
+
+  .service-card {
+    @apply rounded-2xl relative overflow-hidden transition-all duration-300;
+    background: #111827;
+    border: 1px solid rgba(30,42,74,0.9);
+  }
+  .service-card:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 24px 40px -12px rgba(212,175,55,0.2);
+  }
+
+  .site-header {
+    @apply sticky top-0 z-50 backdrop-blur-xl;
+    background: rgba(10,17,40,0.96);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  .reveal {
+    @apply opacity-0 translate-y-9 transition-all duration-500 ease-out;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .gallery-img-wrap {
+    @apply relative overflow-hidden rounded-2xl;
+    border: 1px solid rgba(212,175,55,0.15);
+    background: #0A1128;
+    aspect-ratio: 4/3;
+  }
+  .gallery-img-wrap img {
+    @apply w-full h-full object-cover transition-transform duration-500;
+  }
+  .gallery-img-wrap:hover img { @apply scale-105; }
+
+  .gold-text {
+    background: linear-gradient(135deg, #F5B041 0%, #D4AF37 55%, #F9E79F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    @apply text-4xl font-extrabold;
+    background: linear-gradient(135deg, #F5B041, #E8820C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .pulse {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+}
